@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6312
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.webportalcuration.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6312")
+  (:iri-base "https://itonami.cloud/ns/web-portal-curation#")
+
+  (class :web-portal-curation/PortalCurator
+    (:extends [:kotoba/Resource])
+    (:implements [:web-portal-curation/DomainGovernedArtifact])
+    (:primary-key :web-portal-curation/entityId)
+    (:required [:web-portal-curation/entityId :web-portal-curation/operatorName :web-portal-curation/leiCode :web-portal-curation/registrationDate :web-portal-curation/activeStatus])
+    (:invariant "Every content publication and placement activation must pass all HARD gates: rbac, source-provenance-gate, license-scope-gate, disclosure-ga")
+    (:meaning "Governance actor that enforces eleven policy checks across content curation and monetization workflows"))
+
+  (class :web-portal-curation/ContentSource
+    (:extends [:kotoba/Resource])
+    (:implements [:web-portal-curation/DomainGovernedArtifact])
+    (:primary-key :web-portal-curation/entityId)
+    (:required [:web-portal-curation/entityId :web-portal-curation/sourceName :web-portal-curation/licenseScope :web-portal-curation/provenanceVerified :web-portal-curation/lastSyncedAt])
+    (:invariant "No content source may be featured if its license scope exceeds the fair-use excerpt ceiling defined for this portal domain.")
+    (:meaning "Domain-unique HARD gate enforcing fair-use excerpt ceiling under 17 U.S.C. §107"))
+
+  (class :web-portal-curation/SponsoredPlacement
+    (:extends [:kotoba/Resource])
+    (:implements [:web-portal-curation/DomainGovernedArtifact])
+    (:primary-key :web-portal-curation/entityId)
+    (:required [:web-portal-curation/entityId :web-portal-curation/placementTitle :web-portal-curation/disclosureRequired :web-portal-curation/disclosureText :web-portal-curation/revenueAmount])
+    (:invariant "Every sponsored placement must carry compliant disclosure text before publication; placements without disclosure are blocked.")
+    (:meaning "Domain-unique HARD gate enforcing native-advertising disclosure under 16 CFR Part 255"))
+
+  (class :web-portal-curation/GeoBoundsPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:web-portal-curation/DomainGovernedArtifact])
+    (:primary-key :web-portal-curation/entityId)
+    (:required [:web-portal-curation/entityId :web-portal-curation/regionCode :web-portal-curation/privacyEnforced :web-portal-curation/boundsLatitude :web-portal-curation/boundsLongitude])
+    (:invariant "No sponsor or advertiser entity may receive placement without a passing entity verification record containing a valid LEI code.")
+    (:meaning "HARD gate defending against fabricated business listings via ISO 17442 LEI and FTC Act §5"))
+
+  (class :web-portal-curation/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:web-portal-curation/DomainGovernedArtifact])
+    (:primary-key :web-portal-curation/entityId)
+    (:required [:web-portal-curation/entityId :web-portal-curation/actionType :web-portal-curation/gateResult :web-portal-curation/recordedAt :web-portal-curation/immutable])
+    (:invariant "Audit ledger entries are append-only and immutable; no entry may be modified or deleted after recording.")
+    (:meaning "Immutable audit trail ensuring all governance decisions are traceable"))
+
+  (class :web-portal-curation/EntityVerificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:web-portal-curation/DomainGovernedArtifact])
+    (:primary-key :web-portal-curation/entityId)
+    (:required [:web-portal-curation/entityId :web-portal-curation/verifiedEntityName :web-portal-curation/leiCode :web-portal-curation/verificationPassed :web-portal-curation/verifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A verification record confirming business identity via ISO 17442 LEI and FTC Act §5 compliance for advertiser or sponsor entities."))
+
+  (relation :web-portal-curation/curatedContentSources
+    (:from :web-portal-curation/PortalCurator)
+    (:to :web-portal-curation/ContentSource)
+    (:foreign-key :web-portal-curation/entityId))
+
+  (relation :web-portal-curation/hostedSponsoredPlacements
+    (:from :web-portal-curation/PortalCurator)
+    (:to :web-portal-curation/SponsoredPlacement)
+    (:foreign-key :web-portal-curation/entityId))
+
+  (relation :web-portal-curation/governedGeoPolicies
+    (:from :web-portal-curation/PortalCurator)
+    (:to :web-portal-curation/GeoBoundsPolicy)
+    (:foreign-key :web-portal-curation/entityId))
+
+  (relation :web-portal-curation/loggedAuditEntries
+    (:from :web-portal-curation/PortalCurator)
+    (:to :web-portal-curation/AuditLedgerEntry)
+    (:foreign-key :web-portal-curation/entityId))
+
+  (relation :web-portal-curation/verifiedSponsorEntities
+    (:from :web-portal-curation/SponsoredPlacement)
+    (:to :web-portal-curation/EntityVerificationRecord)
+    (:foreign-key :web-portal-curation/entityId))
+
+  (action :web-portal-curation/approve-content-source
+    (:target :web-portal-curation/ContentSource)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a third-party content source after passing the source-provenance gate and license-scope gate (17 U.S.C. §107 fair-use-excerpt ceiling)."))
+
+  (action :web-portal-curation/publish-sponsored-placement
+    (:target :web-portal-curation/SponsoredPlacement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a sponsored placement after passing the disclosure gate (16 CFR Part 255 native-advertising disclosure) and entity-verification gate."))
+
+  (action :web-portal-curation/record-audit-entry
+    (:target :web-portal-curation/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger capturing a governance decision or gate evaluation result."))
+
+  (action :web-portal-curation/verify-sponsor-entity
+    (:target :web-portal-curation/EntityVerificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates or completes entity verification via ISO 17442 LEI lookup and FTC Act §5 compliance check."))
+
+  (action :web-portal-curation/update-geo-bounds-policy
+    (:target :web-portal-curation/GeoBoundsPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates geographic bounds and residential-privacy enforcement settings for a portal's content curation region."))
+
+)
