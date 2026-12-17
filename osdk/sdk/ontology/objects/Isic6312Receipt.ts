@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ContentSource } from './ContentSource.js';
-import type { SponsoredPlacement } from './SponsoredPlacement.js';
-import type { GeoBoundsPolicy } from './GeoBoundsPolicy.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic6312SchemeEntry } from './Isic6312SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PortalCurator {
+export namespace Isic6312Receipt {
   export type PropertyKeys =
-    | 'activeStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'leiCode'
-    | 'operatorName'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly curatedContentSources: ContentSource.ObjectSet;
-    readonly governedGeoPolicies: GeoBoundsPolicy.ObjectSet;
-    readonly hostedSponsoredPlacements: SponsoredPlacement.ObjectSet;
-    readonly loggedAuditEntries: AuditLedgerEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6312SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,12 +58,6 @@ export namespace PortalCurator {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,21 +70,39 @@ export namespace PortalCurator {
     /**
      *   property status: active
      *
-     *   display name: 'LeiCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leiCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'ReceiptId'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,38 +115,44 @@ export namespace PortalCurator {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PortalCurator, PortalCurator.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6312Receipt, Isic6312Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PortalCurator.Props = keyof PortalCurator.Props,
-  > = $Osdk.Instance<PortalCurator, OPTIONS, K>;
+    K extends keyof Isic6312Receipt.Props = keyof Isic6312Receipt.Props,
+  > = $Osdk.Instance<Isic6312Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PortalCurator.Props = keyof PortalCurator.Props,
+    K extends keyof Isic6312Receipt.Props = keyof Isic6312Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PortalCurator extends $ObjectTypeDefinition {
+export interface Isic6312Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PortalCurator';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6312Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PortalCurator.ObjectSet;
-    props: PortalCurator.Props;
-    linksType: PortalCurator.Links;
-    strictProps: PortalCurator.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PortalCurator';
-    description: 'An operator entity that aggregates and curates third-party content and links for a web portal, analogous to the Yahoo!/AOL/MSN portal class of business.';
-    displayName: 'Portal Curator';
+    objectSet: Isic6312Receipt.ObjectSet;
+    props: Isic6312Receipt.Props;
+    linksType: Isic6312Receipt.Links;
+    strictProps: Isic6312Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6312Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6312.';
+    displayName: 'ISIC-6312 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -145,27 +160,24 @@ export interface PortalCurator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      curatedContentSources: $ObjectMetadata.Link<ContentSource, true>;
-      governedGeoPolicies: $ObjectMetadata.Link<GeoBoundsPolicy, true>;
-      hostedSponsoredPlacements: $ObjectMetadata.Link<SponsoredPlacement, true>;
-      loggedAuditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6312SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,12 +193,6 @@ export interface PortalCurator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -199,21 +205,39 @@ export interface PortalCurator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LeiCode'
+       *   display name: 'OntologyVerificationState'
        */
-      leiCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'ReceiptId'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,22 +250,28 @@ export interface PortalCurator extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PortalCurator';
+    rid: 'ri.Isic6312Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PortalCurator = {
+export const Isic6312Receipt = {
   type: 'object',
-  apiName: 'PortalCurator',
+  apiName: 'Isic6312Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PortalCurator',
+    rid: 'ri.Isic6312Receipt',
   },
-} satisfies PortalCurator & { internalDoNotUseMetadata: { rid: string } } as PortalCurator;
+} satisfies Isic6312Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6312Receipt;
