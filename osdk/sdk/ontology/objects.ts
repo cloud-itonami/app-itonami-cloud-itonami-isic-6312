@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { ContentSource } from './objects/ContentSource.js';
-export { EntityVerificationRecord } from './objects/EntityVerificationRecord.js';
-export { GeoBoundsPolicy } from './objects/GeoBoundsPolicy.js';
-export { PortalCurator } from './objects/PortalCurator.js';
-export { SponsoredPlacement } from './objects/SponsoredPlacement.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6312ConceptNode } from './objects/Isic6312ConceptNode.js';
+export { Isic6312CrosswalkEdge } from './objects/Isic6312CrosswalkEdge.js';
+export { Isic6312Receipt } from './objects/Isic6312Receipt.js';
+export { Isic6312SchemeEntry } from './objects/Isic6312SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
